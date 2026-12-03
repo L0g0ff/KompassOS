@@ -15,6 +15,7 @@ modules:
         - waydroid
         - gssntlmssp
         - wezterm
+        - ncurses-term
         - v4l-utils
         - keeperpasswordmanager
         - zoom
