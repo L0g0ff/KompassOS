@@ -43,3 +43,4 @@ modules:
     - wifi_boost.just
     - show_user_count.just
     - phone_webcam.just
+    - thermald_power_limit.just
