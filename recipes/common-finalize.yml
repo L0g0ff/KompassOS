@@ -41,7 +41,7 @@ modules:
           - me.iepure.devtoolbox
           - org.ferdium.Ferdium
           - org.remmina.Remmina
-          
+          - it.mijorus.gearlever          
 
   - type: initramfs #needed for plymouth
 
