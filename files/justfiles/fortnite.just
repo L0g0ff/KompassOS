@@ -51,8 +51,6 @@ fortnite-check:
 
     echo ""
     echo "${blue}Notes${normal}"
-    [ -f /etc/modprobe.d/kompassos-ipu-bridge-hm1092.conf ] \
-        && warn "HM1092 webcam fix is active: it needs the KompassOS MOK, which EAC rejects"
     [ -f /etc/systemd/system/thermald.service.d/50-kompassos-no-adaptive.conf ] || {
         warn "Stutter, ~400 MHz CPU or crashes in game? thermald --adaptive can cap the CPU at ~12 W on some laptops."
         echo "       Check and fix with: ${blue}ujust configure-thermald${normal}"
@@ -137,7 +135,6 @@ fortnite-setup: fortnite-check
     MOK=0
     if [ "${#KEYS[@]}" -gt 0 ]; then
         echo ""
-        echo "${yellow}Removing the KompassOS key disables the HM1092 webcam fix (IPU6 webcam on kernel 7.3+).${normal}"
         mapfile -t PICK < <(gum choose --no-limit --header "Select the MOKs to remove (space to select)" "${!KEYS[@]}")
         if [ "${#PICK[@]}" -gt 0 ]; then
             DEL=(); for p in "${PICK[@]}"; do DEL+=("${KEYS[$p]}"); done
@@ -145,9 +142,6 @@ fortnite-setup: fortnite-check
             sudo mokutil --delete "${DEL[@]}"
             # MokManager otherwise skips the request after 10 seconds
             sudo mokutil --timeout -1
-            if [[ "${PICK[*]}" == *KompassOS* ]]; then
-                sudo rm -f /etc/modprobe.d/kompassos-ipu-bridge-hm1092.conf
-            fi
             REBOOT=1; MOK=1
         fi
     fi
@@ -215,6 +209,5 @@ fortnite-undo:
     sudo rpm-ostree kargs "${ARGS[@]}"
     echo "${red}Reboot to apply.${normal}"
     echo ""
-    echo "Removed MOKs are not re-enrolled. To restore related KompassOS defaults:"
-    echo "  HM1092 webcam fix:  ${blue}ujust enable-webcam-hm1092-fix${normal}"
+    echo "Removed MOKs are not re-enrolled. To restore the KompassOS thermald default:"
     echo "  thermald default:   ${blue}ujust configure-thermald default${normal}"
